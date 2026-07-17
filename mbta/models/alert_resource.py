@@ -1,84 +1,163 @@
 from dataclasses import dataclass
 from enum import Enum
+from typing import Optional, List
+from datetime import datetime
 
 
-class ACTIVITY_ENUM(Enum):
-    BOARD = 1
-    BRINGING_BIKE = 2
-    EXIT = 3
-    PARK_CAR = 4
-    RIDE = 5
-    STORE_BIKE = 6
-    USING_ESCALATOR = 7
-    USING_WHEELCHAIR = 8
+class ACTIVITY(Enum):
+    BOARD = "BOARD"
+    BRINGING_BIKE = "BRINGING_BIKE"
+    EXIT = "EXIT"
+    PARK_CAR = "PARK_CAR"
+    RIDE = "RIDE"
+    STORE_BIKE = "STORE_BIKE"
+    USING_ESCALATOR = "USING_ESCALATOR"
+    USING_WHEELCHAIR = "USING_WHEELCHAIR"
 
 
-class EFFECT_ENUM(Enum):
-    ACCESS_ISSUE = 1
-    ADDITIONAL_SERVICE = 2
-    AMBER_ALERT = 3
-    BIKE_ISSUE = 4
-    CANCELLATION = 5
-    DELAY = 6
-    DETOUR = 7
-    DOCK_CLOSURE = 8
-    DOCK_ISSUE = 9
-    ELEVATOR_CLOSURE = 10
-    ESCALATOR_CLOSURE = 11
-    EXTRA_SERVICE = 12
-    FACILITY_ISSUE = 13
-    MODIFIED_SERVICE = 14
-    NOTICE = 15
-    NO_SERVICE = 16
-    OTHER_EFFECT = 17
-    PARKING_CLOSURE = 18
-    PARKING_ISSUE = 19
-    POLICY_CHANGE = 20
-    SCHEDULE_CHANGE = 21
-    SERVICE_CHANGE = 22
-    SHUTTLE = 23
-    SNOW_ROUTE = 24
-    STATION_CLOSURE = 25
-    STATION_ISSUE = 26
-    STOP_CLOSURE = 27
-    STOP_MOVE = 28
-    STOP_MOVED = 29
-    SUMMARY = 30
-    SUSPENSION = 31
-    TRACK_CHANGE = 32
-    UNKNOWN_EFFECT = 33
+class EFFECT(Enum):
+    ACCESS_ISSUE = "ACCESS_ISSUE"
+    ADDITIONAL_SERVICE = "ADDITIONAL_SERVICE"
+    AMBER_ALERT = "AMBER_ALERT"
+    BIKE_ISSUE = "BIKE_ISSUE"
+    CANCELLATION = "CANCELLATION"
+    DELAY = "DELAY"
+    DETOUR = "DETOUR"
+    DOCK_CLOSURE = "DOCK_CLOSURE"
+    DOCK_ISSUE = "DOCK_ISSUE"
+    ELEVATOR_CLOSURE = "ELEVATOR_CLOSURE"
+    ESCALATOR_CLOSURE = "ESCALATOR_CLOSURE"
+    EXTRA_SERVICE = "EXTRA_SERVICE"
+    FACILITY_ISSUE = "FACILITY_ISSUE"
+    MODIFIED_SERVICE = "MODIFIED_SERVICE"
+    NOTICE = "NOTICE"
+    NO_SERVICE = "NO_SERVICE"
+    OTHER_EFFECT = "OTHER_EFFECT"
+    PARKING_CLOSURE = "PARKING_CLOSURE"
+    PARKING_ISSUE = "PARKING_ISSUE"
+    POLICY_CHANGE = "POLICY_CHANGE"
+    SCHEDULE_CHANGE = "SCHEDULE_CHANGE"
+    SERVICE_CHANGE = "SERVICE_CHANGE"
+    SHUTTLE = "SHUTTLE"
+    SNOW_ROUTE = "SNOW_ROUTE"
+    STATION_CLOSURE = "STATION_CLOSURE"
+    STATION_ISSUE = "STATION_ISSUE"
+    STOP_CLOSURE = "STOP_CLOSURE"
+    STOP_MOVE = "STOP_MOVE"
+    STOP_MOVED = "STOP_MOVED"
+    SUMMARY = "SUMMARY"
+    SUSPENSION = "SUSPENSION"
+    TRACK_CHANGE = "TRACK_CHANGE"
+    UNKNOWN_EFFECT = "UNKNOWN_EFFECT"
 
 
-class DIRECTION_ID_ENUM(Enum):
+class DIRECTION_ID(Enum):
     INBOUND = 0
     OUTBOUND = 1
 
 
 @dataclass
 class InformedEntity:
-    trip: str
-    stop: str
-    route_type: int
-    route: str
-    facility: str
-    direction_id: DIRECTION_ID_ENUM
-    activites: list[ACTIVITY_ENUM]
+    activites: List[ACTIVITY]
+    direction_id: Optional[DIRECTION_ID]
+    facility: Optional[str]
+    route: Optional[str]
+    route_type: Optional[int]
+    stop: Optional[str]
+    trip: Optional[str]
+
+
+class DURATION_CERTAINTY(Enum):
+    UNKNOWN = "UNKNOWN"
+    KNOWN = "KNOWN"
+    ESTIMATED = "ESTIMATED"
+
+
+class CAUSE(Enum):
+    ACCIDENT = "ACCIDENT"
+    AMTRAK_TRAIN_TRAFFIC = "AMTRAK_TRAIN_TRAFFIC"
+    COAST_GUARD_RESTRICTION = "COAST_GUARD_RESTRICTION"
+    CONSTRUCTION = "CONSTRUCTION"
+    CROSSING_ISSUE = "CROSSING_ISSUE"
+    DEMONSTRATION = "DEMONSTRATION"
+    DISABLED_BUS = "DISABLED_BUS"
+    DISABLED_TRAIN = "DISABLED_TRAIN"
+    DRAWBRIDGE_BEING_RAISED = "DRAWBRIDGE_BEING_RAISED"
+    ELECTRICAL_WORK = "ELECTRICAL_WORK"
+    FIRE = "FIRE"
+    FIRE_DEPARTMENT_ACTIVITY = "FIRE_DEPARTMENT_ACTIVITY"
+    FLOODING = "FLOODING"
+    FOG = "FOG"
+    FREIGHT_TRAIN_INTERFERENCE = "FREIGHT_TRAIN_INTERFERENCE"
+    HAZMAT_CONDITION = "HAZMAT_CONDITION"
+    HEAVY_RIDERSHIP = "HEAVY_RIDERSHIP"
+    HIGH_WINDS = "HIGH_WINDS"
+    HOLIDAY = "HOLIDAY"
+    HURRICANE = "HURRICANE"
+    ICE_IN_HARBOR = "ICE_IN_HARBOR"
+    MAINTENANCE = "MAINTENANCE"
+    MECHANICAL_ISSUE = "MECHANICAL_ISSUE"
+    MECHANICAL_PROBLEM = "MECHANICAL_PROBLEM"
+    MEDICAL_EMERGENCY = "MEDICAL_EMERGENCY"
+    PARADE = "PARADE"
+    POLICE_ACTION = "POLICE_ACTION"
+    POLICE_ACTIVITY = "POLICE_ACTIVITY"
+    POWER_PROBLEM = "POWER_PROBLEM"
+    RAIL_DEFECT = "RAIL_DEFECT"
+    SEVERE_WEATHER = "SEVERE_WEATHER"
+    SIGNAL_ISSUE = "SIGNAL_ISSUE"
+    SIGNAL_PROBLEM = "SIGNAL_PROBLEM"
+    SINGLE_TRACKING = "SINGLE_TRACKING"
+    SLIPPERY_RAIL = "SLIPPERY_RAIL"
+    SNOW = "SNOW"
+    SPECIAL_EVENT = "SPECIAL_EVENT"
+    SPEED_RESTRICTION = "SPEED_RESTRICTION"
+    SWITCH_ISSUE = "SWITCH_ISSUE"
+    SWITCH_PROBLEM = "SWITCH_PROBLEM"
+    TIE_REPLACEMENT = "TIE_REPLACEMENT"
+    TRACK_PROBLEM = "TRACK_PROBLEM"
+    TRACK_WORK = "TRACK_WORK"
+    TRAFFIC = "TRAFFIC"
+    TRAIN_TRAFFIC = "TRAIN_TRAFFIC"
+    UNKNOWN_CAUSE = "UNKNOWN_CAUSE"
+    UNRULY_PASSENGER = "UNRULY_PASSENGER"
+    WEATHER = "WEATHER"
 
 
 @dataclass
-class Alert:
-    url: str
-    update_at: str
-    timeframe: str
-    short_header: str
-    severity: int
-    service_effect: str
-    reminder_times: list[str]
-    lifecycle: str
-    last_push_notification_timestamp: str
-    informed_entity: list[InformedEntity]
-    image_alternative_text: str
-    image: str
-    header: str
+class ActivePeriod:
+    end: Optional[datetime]
+    start: datetime
+
+
+@dataclass
+class AlertAttribute:
+    active_period: ActivePeriod
+    banner: Optional[str]
+    cause: CAUSE
+    closed_timestamp: Optional[datetime]
+    created_at: datetime
+    description: Optional[str]
+    duration_certainty: DURATION_CERTAINTY
+    effect: EFFECT
     effect_name: str
-    effect: EFFECT_ENUM
+    header: str
+    image: Optional[str]
+    image_alternative_text: Optional[str]
+    informed_entity: List[InformedEntity]
+    last_push_notification_timestamp: datetime
+    lifecycle: str
+    reminder_times: Optional[List[datetime]]
+    service_effect: str
+    severity: int
+    short_header: str
+    timeframe: Optional[str]
+    updated_at: datetime
+    url: Optional[str]
+
+
+@dataclass
+class AlertResource:
+    attributes: AlertAttribute
+    id: str
+    type: str
