@@ -28,7 +28,8 @@ class CURRENT_STATUS(Enum):
 @dataclass
 class Carriage:
     label: str
-    occupancy_percentage: int
+    # NOTE: null on most carriages, sent only when the feed reports a load figure
+    occupancy_percentage: int | None
     occupancy_status: OCCUPANCY_STATUS
 
 

@@ -54,6 +54,7 @@ class EFFECT(Enum):
 
 @dataclass
 class InformedEntity:
+    # NOTE: every key but activities/route/route_type is omitted rather than sent as null
     activities: list[ACTIVITY]
     direction_id: DIRECTION_ID | None
     facility: str | None

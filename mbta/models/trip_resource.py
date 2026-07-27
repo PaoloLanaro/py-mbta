@@ -24,7 +24,8 @@ class WHEELCHAIR_ACCESSIBLE(IntEnum):
 @dataclass
 class TripAttribute:
     bikes_allowed: BIKES_ALLOWED
-    block_id: str
+    # NOTE: null on a small number of trips. Undocumented in swagger
+    block_id: str | None
     direction_id: DIRECTION_ID
     headsign: str
     name: str

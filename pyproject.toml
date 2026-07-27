@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "py-mbta"
+version = "0.1.0"
+description = "Wrapper for the MBTA V3 API"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Paolo Lanaro" }]
+keywords = ["mbta", "transit", "boston", "gtfs"]
+dependencies = ["requests>=2.28"]
+
+[project.urls]
+Homepage = "https://github.com/PaoloLanaro/py-mbta"
+
+[project.optional-dependencies]
+examples = ["python-dotenv>=1.0"]
+
+[tool.setuptools.packages.find]
+include = ["mbta*"]
