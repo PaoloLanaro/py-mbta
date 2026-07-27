@@ -1,6 +1,7 @@
 from dataclasses import dataclass
-from typing import Optional, List
 from enum import Enum
+
+from mbta.models.common import Links, Relationship
 
 
 class FACILITY_TYPE(Enum):
@@ -27,17 +28,22 @@ class FACILITY_TYPE(Enum):
 @dataclass
 class FacilityProperty:
     name: str
-    value: str
+    value: str | int
 
 
 @dataclass
 class FacilityAttribute:
-    latitude: Optional[float]
+    latitude: float | None
     long_name: str
-    longitude: Optional[float]
-    properties: List[FacilityProperty]
+    longitude: float | None
+    properties: list[FacilityProperty]
     short_name: str
     type: FACILITY_TYPE
+
+
+@dataclass
+class FacilityRelationships:
+    stop: Relationship | None = None
 
 
 @dataclass
@@ -45,3 +51,5 @@ class FacilityResource:
     attributes: FacilityAttribute
     id: str
     type: str
+    relationships: FacilityRelationships | None = None
+    links: Links | None = None

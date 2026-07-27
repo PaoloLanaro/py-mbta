@@ -1,7 +1,8 @@
 from dataclasses import dataclass
-from enum import Enum
-from typing import Optional, List
 from datetime import datetime
+from enum import Enum
+
+from mbta.models.common import DIRECTION_ID, Links, Relationship
 
 
 class ACTIVITY(Enum):
@@ -51,20 +52,15 @@ class EFFECT(Enum):
     UNKNOWN_EFFECT = "UNKNOWN_EFFECT"
 
 
-class DIRECTION_ID(Enum):
-    INBOUND = 0
-    OUTBOUND = 1
-
-
 @dataclass
 class InformedEntity:
-    activites: List[ACTIVITY]
-    direction_id: Optional[DIRECTION_ID]
-    facility: Optional[str]
-    route: Optional[str]
-    route_type: Optional[int]
-    stop: Optional[str]
-    trip: Optional[str]
+    activities: list[ACTIVITY]
+    direction_id: DIRECTION_ID | None
+    facility: str | None
+    route: str | None
+    route_type: int | None
+    stop: str | None
+    trip: str | None
 
 
 class DURATION_CERTAINTY(Enum):
@@ -126,34 +122,41 @@ class CAUSE(Enum):
 
 @dataclass
 class ActivePeriod:
-    end: Optional[datetime]
+    end: datetime | None
     start: datetime
 
 
 @dataclass
 class AlertAttribute:
-    active_period: ActivePeriod
-    banner: Optional[str]
+    active_period: list[ActivePeriod]
+    banner: str | None
     cause: CAUSE
-    closed_timestamp: Optional[datetime]
+    closed_timestamp: datetime | None
     created_at: datetime
-    description: Optional[str]
+    description: str | None
     duration_certainty: DURATION_CERTAINTY
     effect: EFFECT
-    effect_name: str
+    # NOTE: documented in swagger but never sent by the API
+    effect_name: str | None
     header: str
-    image: Optional[str]
-    image_alternative_text: Optional[str]
-    informed_entity: List[InformedEntity]
-    last_push_notification_timestamp: datetime
+    image: str | None
+    image_alternative_text: str | None
+    informed_entity: list[InformedEntity]
+    # NOTE: null when no push notification was sent
+    last_push_notification_timestamp: datetime | None
     lifecycle: str
-    reminder_times: Optional[List[datetime]]
+    reminder_times: list[datetime] | None
     service_effect: str
     severity: int
     short_header: str
-    timeframe: Optional[str]
+    timeframe: str | None
     updated_at: datetime
-    url: Optional[str]
+    url: str | None
+
+
+@dataclass
+class AlertRelationships:
+    facility: Relationship | None = None
 
 
 @dataclass
@@ -161,3 +164,6 @@ class AlertResource:
     attributes: AlertAttribute
     id: str
     type: str
+    # NOTE: documented in swagger but the API omits relationships on alerts
+    relationships: AlertRelationships | None = None
+    links: Links | None = None

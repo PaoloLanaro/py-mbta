@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 
+from mbta.models.common import Links
+
 
 @dataclass
 class LineAttribute:
@@ -15,3 +17,4 @@ class LineResource:
     attributes: LineAttribute
     id: str
     type: str
+    links: Links | None = None

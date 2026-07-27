@@ -1,6 +1,14 @@
 from dataclasses import dataclass
-from typing import Optional
+from datetime import datetime
 from enum import Enum
+
+from mbta.models.common import (
+    DIRECTION_ID,
+    REVENUE_STATUS,
+    Links,
+    Relationship,
+    RelationshipList,
+)
 
 
 class UPDATE_TYPE(Enum):
@@ -17,25 +25,33 @@ class SCHEDULE_RELATIONSHIP(Enum):
     UNSCHEDULED = "UNSCHEDULED"
 
 
-class REVENUE_STATUS(Enum):
-    REVENUE = "REVENUE"
-    NON_REVENUE = "NON_REVENUE"
+@dataclass
+class PredictionAttribute:
+    arrival_time: datetime | None
+    arrival_uncertainty: int | None
+    departure_time: datetime | None
+    departure_uncertainty: int | None
+    direction_id: DIRECTION_ID
+    last_trip: bool
+    # NOTE: swagger says revenue_status but the API returns revenue
+    revenue: REVENUE_STATUS
+    schedule_relationship: SCHEDULE_RELATIONSHIP | None
+    # NOTE: usually null; only set for human-readable statuses. Undocumented in swagger
+    status: str | None
+    stop_sequence: int | None
+    trip_headsign: str | None
+    # NOTE: null when the prediction has no realtime vehicle. Undocumented in swagger
+    update_type: UPDATE_TYPE | None
 
 
 @dataclass
-class PredictionAttribute:
-    arrival_time: Optional[str]
-    arrival_uncertainty: int | None
-    departure_time: Optional[str]
-    departure_uncertainty: int | None
-    direction_id: int
-    last_trip: bool
-    revenue_status: REVENUE_STATUS
-    schedule_relationship: Optional[SCHEDULE_RELATIONSHIP]
-    status: str
-    stop_sequence: Optional[int]
-    trip_headsign: Optional[str]
-    update_type: UPDATE_TYPE
+class PredictionRelationships:
+    alerts: RelationshipList | None = None
+    route: Relationship | None = None
+    schedule: Relationship | None = None
+    stop: Relationship | None = None
+    trip: Relationship | None = None
+    vehicle: Relationship | None = None
 
 
 @dataclass
@@ -43,3 +59,6 @@ class PredictionResource:
     attributes: PredictionAttribute
     id: str
     type: str
+    relationships: PredictionRelationships | None = None
+    # NOTE: predictions and schedules send a null links object
+    links: Links | None = None
