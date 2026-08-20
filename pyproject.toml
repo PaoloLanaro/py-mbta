@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "py-mbta"
+version = "0.1.0"
+description = "A Python wrapper for the MBTA V3 API"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Paolo Lanaro" }]
+requires-python = ">=3.10"
+dependencies = ["requests>=2.28"]
+keywords = ["mbta", "transit", "api", "boston"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/PaoloLanaro/py-mbta"
+Documentation = "https://api-v3.mbta.com/docs/swagger/index.html"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "responses>=0.25"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mbta"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
